@@ -13,7 +13,7 @@
 
 [它能做什么](#what-it-does) · [快速开始](#quickstart) · [使用示例](#usage) · [边界与限制](#limits) · [更多内容](#learn-more)
 
-`popular-readme` 是一个给 AI coding agent 用的 README 写作 skill：先读仓库取证，再写第一屏、能力与边界、语气、快捷链接和中英同步，最后用脚本做机械自检。它来自对 49 个高星 GitHub 仓库 README 的抽样分析，并把结论压成 8 步流程、5 类骨架和 16 个真实范例。
+`popular-readme` 是一个给 AI coding agent 用的 README 写作 skill：先读仓库取证，再写第一屏、能力与边界、语气、快捷链接和中英同步，最后用脚本做机械自检。它来自对 49 个高星 GitHub 仓库 README 的抽样分析，并把结论压成 4 步流程、3 条硬约束、5 类骨架和 16 个真实范例。
 
 [→ 先看主线规则：SKILL.md](SKILL.md) · [→ 看 16 个范例的拆解](references/patterns.md)
 
@@ -21,7 +21,7 @@
 
 ## 它能做什么
 
-- **8 步写作流程**：取证 → 第一屏 → 选原型 → 逐节写法 → 能力与边界 → 语气与链接 → 中英同步 → 自检交付，每一步都有可照做的规则和反例。
+- **4 步写作流程 + 3 条硬约束**：取证 → 第一屏 → 选原型 → 写正文；必须写清边界、说人话、克制内容范围。
 - **5 类 README 骨架**：库 / 框架 / SDK、应用 / 自托管 / CLI、清单 / 学习资源 / Awesome、观点型 / Agent skills、成熟基础设施 / 大型平台，复制后按项目删改。
 - **把边界和语气写进去**：要求写清做不到什么、不适合谁、需要什么条件；说人话，不堆架构长文、复杂术语和营销腔。
 - **链接即导航**：每个「想了解更多」的钩子都有上下文链接，徽章也是快捷入口，结尾给带说明的「更多内容」索引。
@@ -93,7 +93,7 @@ python scripts/readme_audit.py README.md
 
 ## 更多内容
 
-- 📖 **[SKILL.md](SKILL.md)** — 主线规则：8 步流程、第一屏、原型选择、逐节写法、边界、语气、链接与双语同步。
+- 📖 **[SKILL.md](SKILL.md)** — 主线规则：4 步流程、三条硬约束、链接与双语同步。
 - 🌍 **[SKILL.en.md](SKILL.en.md)** — 与主文件同构的英文版本。
 - 🧩 **[16 个真实 README 拆解](references/patterns.md)** · [English](references/patterns.en.md) — 原文摘录、为什么有效、怎么仿；包含 React、OpenClaw、n8n 与 HTML 概念实验室。
 - 🏗️ **[五类 README 骨架](references/templates.md)** · [English](references/templates.en.md) — 可直接填用的模板，含限制小节与 Learn more 索引。

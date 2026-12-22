@@ -13,7 +13,7 @@
 
 [What it does](#what-it-does) · [Quick start](#quickstart) · [Usage](#usage) · [Limits](#limits) · [Learn more](#learn-more)
 
-`popular-readme` is a README-writing skill for AI coding agents: read the repository for facts first, then write the first screen, capabilities and boundaries, voice, shortcut links, and synchronized Chinese/English versions — and finish with a mechanical audit script. It comes from a sampled analysis of READMEs from 49 highly starred GitHub repositories, distilled into an 8-step workflow, 5 archetype skeletons, and 16 real examples.
+`popular-readme` is a README-writing skill for AI coding agents: read the repository for facts first, then write the first screen, capabilities and boundaries, voice, shortcut links, and synchronized Chinese/English versions — and finish with a mechanical audit script. It comes from a sampled analysis of READMEs from 49 highly starred GitHub repositories, distilled into a 4-step workflow, 3 hard rules, 5 archetype skeletons, and 16 real examples.
 
 [→ Start with the main rules: SKILL.md](SKILL.md) · [→ See all 16 examples broken down](references/patterns.en.md)
 
@@ -21,7 +21,7 @@
 
 ## What it does
 
-- **An 8-step writing workflow**: gather facts → first screen → pick an archetype → section-by-section writing → capabilities and boundaries → voice and links → Chinese/English sync → audit and delivery, with actionable rules and counterexamples at each step.
+- **A 4-step workflow + 3 hard rules**: gather facts → first screen → pick an archetype → write the body; state limits, talk like a person, and keep out-of-scope material out.
 - **5 README archetypes**: library / framework / SDK, app / self-hosted / CLI, list / learning resources / Awesome, opinionated / agent skills, and mature infrastructure / large platform — copy a skeleton, then trim it for the project.
 - **Boundaries and voice built in**: state what the project cannot do, who it is not for, and what it requires; talk like a person instead of piling up architecture essays, complex jargon, and marketing speak.
 - **Links as navigation**: every "want to know more" hook gets a contextual link, badges double as shortcuts, and the README ends with an annotated "Learn more" index.
@@ -93,7 +93,7 @@ It automatically discovers the sibling `README.en.md` and checks both together. 
 
 ## Learn more
 
-- 📖 **[SKILL.md](SKILL.md)** — the main rules: 8-step workflow, first screen, archetype selection, section writing, boundaries, voice, links, and bilingual sync.
+- 📖 **[SKILL.md](SKILL.md)** — the main rules: 4-step workflow, three hard rules, links, and bilingual sync.
 - 🌍 **[SKILL.en.md](SKILL.en.md)** — the English equivalent of the main file.
 - 🧩 **[16 real READMEs broken down](references/patterns.en.md)** · [中文](references/patterns.md) — excerpts, why they work, how to imitate; includes React, OpenClaw, n8n, and HTML Concept Labs.
 - 🏗️ **[Five README archetype skeletons](references/templates.en.md)** · [中文](references/templates.md) — ready-to-fill templates with limits sections and annotated Learn more indexes.
