@@ -50,7 +50,7 @@ git clone --depth 1 https://github.com/op7418/Humanizer-zh.git ~/.agents/skills/
 git clone --depth 1 https://github.com/blader/humanizer.git ~/.agents/skills/humanizer
 ```
 
-After the first draft, have the agent run `humanizer-zh` over the Chinese version and `humanizer` over the English one. This README went through the same pass.
+After the first draft, have the agent load `humanizer-zh` for the Chinese version and `humanizer` for the English one in the same conversation; no second window or second agent needed. The order is `popular-readme` for structure and facts first, then the two humanizers take turns on expression, then `scripts/readme_audit.py` checks both files again. They hand off one after another rather than editing the same draft at once. This README went through the same pass.
 
 <a id="quickstart"></a>
 

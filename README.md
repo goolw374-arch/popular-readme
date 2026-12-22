@@ -50,7 +50,7 @@ git clone --depth 1 https://github.com/op7418/Humanizer-zh.git ~/.agents/skills/
 git clone --depth 1 https://github.com/blader/humanizer.git ~/.agents/skills/humanizer
 ```
 
-写完初稿，中文版让 agent 按 `humanizer-zh` 顺一遍，英文版按 `humanizer` 顺一遍。这份 README 自己也走过这一遍。
+写完初稿，在同一轮对话里让 agent 加载 `humanizer-zh` 顺中文版、`humanizer` 顺英文版，不用另开窗口。顺序是 `popular-readme` 先定结构和事实，两个 humanizer 接力改表达，最后再跑一次 `scripts/readme_audit.py` 检查中英文两份。它们是先后接手，不会同时改同一份稿子。这份 README 自己也走过这一遍。
 
 <a id="quickstart"></a>
 
