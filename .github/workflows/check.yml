@@ -1,0 +1,37 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Compile audit script
+        run: python -m py_compile scripts/readme_audit.py
+      - name: Audit README pair
+        run: |
+          python scripts/readme_audit.py --no-info README.md
+          python scripts/readme_audit.py --no-info README.en.md
+      - name: Audit skill docs
+        run: |
+          python scripts/readme_audit.py --no-info SKILL.md
+          python scripts/readme_audit.py --no-info SKILL.en.md
+          python scripts/readme_audit.py --no-info references/patterns.md
+          python scripts/readme_audit.py --no-info references/patterns.en.md
+          python scripts/readme_audit.py --no-info references/templates.md
+          python scripts/readme_audit.py --no-info references/templates.en.md
+          python scripts/readme_audit.py --no-info references/checklist.md
+          python scripts/readme_audit.py --no-info references/checklist.en.md
+          python scripts/readme_audit.py --no-info references/research.md
+          python scripts/readme_audit.py --no-info references/research.en.md
