@@ -2,39 +2,61 @@
 
 # popular-readme
 
-**Turn the README patterns of highly starred GitHub repositories into a skill your coding agent can execute.**
+**Teach your coding agent to write READMEs like the best projects on GitHub.**
 
 [![CI](https://github.com/goolw374-arch/popular-readme/actions/workflows/check.yml/badge.svg)](https://github.com/goolw374-arch/popular-readme/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-6f42c1?style=flat-square)](SKILL.md)
 
-<img src="assets/banner.svg" alt="popular-readme: README patterns from 49 starred repositories, distilled into an executable agent skill" width="100%">
+<img src="assets/banner.svg" alt="popular-readme: a writing skill built from the READMEs of 49 starred GitHub repositories" width="100%">
 
-[What it does](#what-it-does) · [Quick start](#quickstart) · [Usage](#usage) · [Limits](#limits) · [Learn more](#learn-more)
+[What it does](#what-it-does) · [Less AI flavor](#humanizer) · [Quick start](#quickstart) · [Usage](#usage) · [Limits](#limits) · [Learn more](#learn-more)
 
-`popular-readme` is a README-writing skill for AI coding agents: read the repository for facts first, then write the first screen, capabilities and boundaries, voice, shortcut links, and synchronized Chinese/English versions — and finish with a mechanical audit script. It comes from a sampled analysis of READMEs from 49 highly starred GitHub repositories, distilled into a 4-step workflow, 3 hard rules, 5 archetype skeletons, and 16 real examples.
+`popular-readme` is a README-writing skill for coding agents. Let it read your repository first, then write: open with what the project is, cover what it can and cannot do, put links where a curious reader would look for them, and finish with matching Chinese and English versions.
 
-[→ Start with the main rules: SKILL.md](SKILL.md) · [→ See all 16 examples broken down](references/patterns.en.md)
+The advice comes from reading 49 highly starred READMEs on GitHub, with 16 real examples you can compare against.
+
+[→ See how it works and what it insists on: SKILL.md](SKILL.md) · [→ Or browse the 16 examples first](references/patterns.en.md)
 
 <a id="what-it-does"></a>
 
 ## What it does
 
-- **A 4-step workflow + 3 hard rules**: gather facts → first screen → pick an archetype → write the body; state limits, talk like a person, and keep out-of-scope material out.
-- **5 README archetypes**: library / framework / SDK, app / self-hosted / CLI, list / learning resources / Awesome, opinionated / agent skills, and mature infrastructure / large platform — copy a skeleton, then trim it for the project.
-- **Boundaries and voice built in**: state what the project cannot do, who it is not for, and what it requires; talk like a person instead of piling up architecture essays, complex jargon, and marketing speak.
-- **Links as navigation**: every "want to know more" hook gets a contextual link, badges double as shortcuts, and the README ends with an annotated "Learn more" index.
-- **English version is a hard sync requirement**: deliver Chinese and English READMEs together with a language switch at the top; heading levels, code blocks, versions, numbers, and the link map align across both.
-- **A runnable mechanical audit**: `scripts/readme_audit.py` checks code fences, relative links/images, placeholders, badge count, empty hype words and condescending wording, capability boundaries, and link count; it also auto-pairs Chinese/English files to compare heading levels, code blocks, and language-switch links.
+- It starts in the repository: install commands, runtime versions, sample output, screenshots, and the license all come from there. When something is missing, it asks instead of making it up.
+- It gets the opening right. A few lines tell you what the project is, who it is for, and how to start it. Screenshots go up front when they help.
+- It picks a shape that fits. A library, a desktop app, a list of resources, a bundle of agent skills, or a large mature project each gets a different skeleton you can adapt.
+- It says what the project cannot do. Who it is not for, what you need before running it, and the rough edges worth knowing go near the top, not at the bottom.
+- It links out generously. If a sentence makes you want to know more, the next step sits right beside it; the end of the README adds a short list of where to go next.
+- It keeps the English version in step with the Chinese one, so headings, code, numbers, and links do not drift apart.
+- Before delivery it runs `scripts/readme_audit.py` to catch dead links, leftover TODOs, empty hype, and Chinese/English code blocks that no longer match. The rest still needs a human read.
 
-[→ Not sure which archetype fits? See the skeletons and examples](references/templates.en.md)
+[→ See what the five skeletons look like](references/templates.en.md)
+
+<a id="humanizer"></a>
+
+## Still sounds like AI? Run it through a humanizer
+
+This skill teaches the agent to write clearly. Sentences can still come out too neat and template-shaped, though. Pair it with a skill built for that last pass:
+
+- [Humanizer-zh](https://github.com/op7418/Humanizer-zh) for Chinese drafts. It softens stock phrasing, translationese, and padded parallel structures without changing facts or numbers.
+- [humanizer](https://github.com/blader/humanizer) for English drafts. Same idea, written for English.
+- Both are MIT-licensed. They edit expression only, leaving commands, numbers, and links untouched. They do not identify the author and cannot promise a pass on any AI detector.
+
+Install them into the skills directory your agent reads (DeepSeek Harness uses `~/.agents/skills`; skip any you already have):
+
+```bash
+git clone --depth 1 https://github.com/op7418/Humanizer-zh.git ~/.agents/skills/humanizer-zh
+git clone --depth 1 https://github.com/blader/humanizer.git ~/.agents/skills/humanizer
+```
+
+After the first draft, have the agent run `humanizer-zh` over the Chinese version and `humanizer` over the English one. This README went through the same pass.
 
 <a id="quickstart"></a>
 
 ## Quick start
 
-You need an Agent Skills environment that loads `SKILL.md` (for example, DeepSeek Harness); the audit script additionally needs Python 3.8+. There are no third-party dependencies.
+Drop the repository into the skills directory your agent reads. The paths below use DeepSeek Harness's `~/.agents/skills`; swap in your agent's directory if it uses another one. The audit script needs Python 3.8+, and nothing else.
 
 **macOS / Linux / WSL**
 
@@ -48,30 +70,30 @@ git clone https://github.com/goolw374-arch/popular-readme.git ~/.agents/skills/p
 git clone https://github.com/goolw374-arch/popular-readme.git "$HOME\.agents\skills\popular-readme"
 ```
 
-Other agents: put the repository in the skills directory your agent recognizes; DeepSeek Harness also accepts `~/.dsh/skills/popular-readme`. Once installed, tell your agent:
+Once it is in place, tell your agent:
 
 `Use popular-readme to write a README for this repository and create the English version in sync.`
 
-[→ Walk the pre-delivery checklist to confirm the README is ready](references/checklist.en.md)
+[→ Want to check it yourself before shipping? Walk the checklist](references/checklist.en.md)
 
 <a id="usage"></a>
 
 ## Usage
 
-No commands to memorize — just ask your agent in natural language:
+No commands to memorize. Ask in plain language:
 
-- **Write a new README**: `Use popular-readme to write a README for this repository and create the English version in sync.`
-- **Rewrite an existing README**: `Improve this README with popular-readme: keep real facts, remove the jargon wall, add limits and links.`
-- **Sync the bilingual pair**: `Update README.en.md so its headings, code blocks, and links stay in sync with README.md.`
-- **Audit only, no rewrite**: `Run scripts/readme_audit.py on README.md and README.en.md.`
+- **First draft**: `Use popular-readme to write a README for this repository and create the English version in sync.`
+- **Rewrite an old one**: `Improve this README with popular-readme: keep real facts, remove the jargon wall, add limits and links.`
+- **Sync only the English file**: `Update README.en.md so its headings, code blocks, and links match README.md.`
+- **Audit only**: `Run scripts/readme_audit.py on README.md and README.en.md.`
 
-You can also run the mechanical audit yourself:
+Or run the audit yourself:
 
 ```bash
 python scripts/readme_audit.py README.md
 ```
 
-It automatically discovers the sibling `README.en.md` and checks both together. Result for this repository's README (last line):
+It also picks up the `README.en.md` next to it and compares the pair. This is what it reports for this README (last line):
 
 ```text
 结果: 0 个错误, 0 个警告, 0 条提示
@@ -81,38 +103,40 @@ It automatically discovers the sibling `README.en.md` and checks both together. 
 
 ## Limits and boundaries
 
-- **It does not read your repository for you**: real commands, screenshots, versions, and license facts must come from the repository or from you; without material it leaves `[TODO]` or asks first instead of inventing selling points.
-- **The script only checks mechanical items**: exit code 0 does not mean the README is good; whether jargon scares readers away, whether limits are true, and whether links lead where readers want to go still need a manual pass with the [checklist](references/checklist.en.md).
-- **Not a one-click marketing copy generator**: it is for GitHub project READMEs, not a replacement for your website, full docs, blog posts, or papers; it will not exaggerate or hide limits to attract readers.
-- **The sample is biased**: the rules come from 49 top-tier repositories captured on 2026-12-22 (127,871–570,491 stars, a purposive sample by type, not a random sample); star counts and READMEs change, see the [research notes and limitations](references/research.en.md).
-- **Only Chinese and English are hard requirements today**: `SKILL.md` is the Chinese primary file and `SKILL.en.md` is its English equivalent; other languages can follow the same rules, but no complete skeletons are built in yet.
-- **Not for you if**: you will not provide project facts and want one-click beautiful fluff, or you need automatic translation into 20+ languages.
-- **What you need**: an environment that loads Agent Skills; Python 3.8+ for the audit script; Git to clone.
+- It does not read the repository for you. Real commands, screenshots, versions, and license facts have to come from the repository or from you. If nothing is there yet, it asks instead of inventing a story.
+- The audit only checks what a script can check. A clean run does not mean the README reads well. Jargon, a stiff tone, and links that miss what readers want still need your eye and the [checklist](references/checklist.en.md).
+- It is not a marketing copy generator. It writes GitHub project READMEs, not your website, full docs, blog posts, or papers, and it will not hide limits to make the project sound better.
+- The advice leans toward big repositories. The 49 samples are top-tier projects picked by type, not a random draw. They were captured on 2026-12-22; stars and READMEs move on. Details and bias are in the [research notes](references/research.en.md).
+- Chinese and English are the two languages currently kept in sync. `SKILL.md` is the Chinese main file and `SKILL.en.md` its English counterpart. Other languages can follow the same rules, but there are no complete skeletons yet.
+- If you want one click to produce polished fluff, or automatic translation into 20+ languages, this is not the tool for you.
+- What you need: an agent environment that loads `SKILL.md`, Python 3.8+ for the audit script, and Git to clone.
 
 <a id="learn-more"></a>
 
 ## Learn more
 
-- 📖 **[SKILL.md](SKILL.md)** — the main rules: 4-step workflow, three hard rules, links, and bilingual sync.
-- 🌍 **[SKILL.en.md](SKILL.en.md)** — the English equivalent of the main file.
-- 🧩 **[16 real READMEs broken down](references/patterns.en.md)** · [中文](references/patterns.md) — excerpts, why they work, how to imitate; includes React, OpenClaw, n8n, and HTML Concept Labs.
-- 🏗️ **[Five README archetype skeletons](references/templates.en.md)** · [中文](references/templates.md) — ready-to-fill templates with limits sections and annotated Learn more indexes.
-- ✅ **[Pre-delivery checklist](references/checklist.en.md)** · [中文](references/checklist.md) — tick through facts, first screen, boundaries, format, links, voice, and bilingual sync.
-- 🔬 **[Research notes](references/research.en.md)** · [中文](references/research.md) — statistics for the 49 samples, qualitative findings, reproduction commands, and limitations.
-- 🩺 **[readme_audit.py](scripts/readme_audit.py)** — the mechanical audit script, standard library only, zero third-party dependencies.
-- ⚖️ **[MIT License](LICENSE)** — free to use, modify, and distribute; keep the copyright and license notice.
+- 📖 **[SKILL.md](SKILL.md)** — how it works day to day and what it insists on.
+- 🌍 **[SKILL.en.md](SKILL.en.md)** — the same file in English.
+- 🧩 **[16 real READMEs broken down](references/patterns.en.md)** · [中文](references/patterns.md) — excerpts, why they work, how to imitate the move; includes React, OpenClaw, n8n, and HTML Concept Labs.
+- 🏗️ **[Five README templates](references/templates.en.md)** · [中文](references/templates.md) — fill-in-the-blank skeletons with room for limits and a "Learn more" index.
+- ✅ **[Pre-delivery checklist](references/checklist.en.md)** · [中文](references/checklist.md) — tick your way through facts, opening, limits, voice, links, and the bilingual pair.
+- 🔬 **[Research notes](references/research.en.md)** · [中文](references/research.md) — stats for the 49 samples, what they suggest, how to rerun the numbers, and where the sample is weak.
+- 🩺 **[readme_audit.py](scripts/readme_audit.py)** — the audit script. Python standard library only.
+- ⚖️ **[MIT License](LICENSE)** — use it, change it, ship it; keep the notice.
 
 <a id="contributing"></a>
 
 ## Contributing
 
-Questions, ideas, or usage feedback are welcome in [GitHub Discussions](https://github.com/goolw374-arch/popular-readme/discussions); for confirmed bugs or concrete improvements, open an [Issue](https://github.com/goolw374-arch/popular-readme/issues) or a [PR](https://github.com/goolw374-arch/popular-readme/pulls). Contributions that add new highly starred samples, correct stale data, improve the audit rules, or refine the English translation are welcome. When changing any Chinese/English document, update the other language in the same round and run:
+Have an idea, hit a bug, or find the flow awkward? Start a thread in [GitHub Discussions](https://github.com/goolw374-arch/popular-readme/discussions). Once a bug is confirmed or you have a concrete change in mind, open an [Issue](https://github.com/goolw374-arch/popular-readme/issues) or a [PR](https://github.com/goolw374-arch/popular-readme/pulls). New samples, stale-number fixes, audit tweaks, and English edits are all welcome.
+
+When you change a Chinese or English doc, update both and run:
 
 ```bash
 python scripts/readme_audit.py SKILL.md
 ```
 
-CI also checks the README and skill docs on every push (see the [workflow](.github/workflows/check.yml)).
+CI runs the same checks over the README and skill docs on every push, as defined in the [workflow](.github/workflows/check.yml).
 
 ## License
 

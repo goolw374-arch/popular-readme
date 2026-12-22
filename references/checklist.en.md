@@ -81,6 +81,7 @@ Tick every item. For any "no", either fix the draft or explain why in the delive
 - [ ] Active, short, equal: address the reader as "you"; English reads like natural English, Chinese like natural Chinese, with no translationese.
 - [ ] One consistent personality throughout: not an ad at the top, a paper in the middle, and a disclaimer at the end.
 - [ ] Read-aloud test: after hearing/reading the first screen, installation, and limitations, someone unfamiliar with the project can say "what it is, what it does, what it costs".
+- [ ] If `humanizer-zh` / `humanizer` is installed, the draft went through it before delivery; facts, commands, numbers, limits, and links were left intact.
 
 ## Bilingual sync (when maintaining more than one language)
 

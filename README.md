@@ -2,39 +2,61 @@
 
 # popular-readme
 
-**把 GitHub 高星仓库的 README 写法，变成 Agent 能直接执行的 skill。**
+**教你的 coding agent 写出像高星项目那样的 README。**
 
 [![CI](https://github.com/goolw374-arch/popular-readme/actions/workflows/check.yml/badge.svg)](https://github.com/goolw374-arch/popular-readme/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-6f42c1?style=flat-square)](SKILL.md)
 
-<img src="assets/banner.svg" alt="popular-readme：把 49 个高星仓库的 README 写法压成可执行的 Agent skill" width="100%">
+<img src="assets/banner.svg" alt="popular-readme：从 49 个高星仓库的 README 整理出的写作 skill" width="100%">
 
-[它能做什么](#what-it-does) · [快速开始](#quickstart) · [使用示例](#usage) · [边界与限制](#limits) · [更多内容](#learn-more)
+[它能做什么](#what-it-does) · [去 AI 味](#humanizer) · [快速开始](#quickstart) · [使用示例](#usage) · [边界与限制](#limits) · [更多内容](#learn-more)
 
-`popular-readme` 是一个给 AI coding agent 用的 README 写作 skill：先读仓库取证，再写第一屏、能力与边界、语气、快捷链接和中英同步，最后用脚本做机械自检。它来自对 49 个高星 GitHub 仓库 README 的抽样分析，并把结论压成 4 步流程、3 条硬约束、5 类骨架和 16 个真实范例。
+`popular-readme` 是一个给 coding agent 用的 README 写作 skill。先让它读你的仓库，再动笔：开头讲清这是什么，正文写清能做什么、不能做什么，把想继续看的东西都放到顺手能点的链接里，最后中文、英文两份一起改好。
 
-[→ 先看主线规则：SKILL.md](SKILL.md) · [→ 看 16 个范例的拆解](references/patterns.md)
+写法是从 49 个高星 GitHub 仓库的 README 里翻出来的，另外附了 16 个可以照着学的真实例子。
+
+[→ 它平时怎么做事、有哪些规矩，看 SKILL.md](SKILL.md) · [→ 想先看别人怎么写，翻翻 16 个例子](references/patterns.md)
 
 <a id="what-it-does"></a>
 
 ## 它能做什么
 
-- **4 步写作流程 + 3 条硬约束**：取证 → 第一屏 → 选原型 → 写正文；必须写清边界、说人话、克制内容范围。
-- **5 类 README 骨架**：库 / 框架 / SDK、应用 / 自托管 / CLI、清单 / 学习资源 / Awesome、观点型 / Agent skills、成熟基础设施 / 大型平台，复制后按项目删改。
-- **把边界和语气写进去**：要求写清做不到什么、不适合谁、需要什么条件；说人话，不堆架构长文、复杂术语和营销腔。
-- **链接即导航**：每个「想了解更多」的钩子都有上下文链接，徽章也是快捷入口，结尾给带说明的「更多内容」索引。
-- **英文版强制同步**：默认中文 + 英文两份 README，顶部语言切换互链；标题层级、代码块、版本号、数字与链接地图两边对齐。
-- **可执行的机械体检**：`scripts/readme_audit.py` 检查代码围栏、相对链接 / 图片、占位符、徽章数量、空泛词与居高临下口吻、能力边界、链接数量，还会自动配对中英文检查标题层级、代码块和语言切换。
+- 动笔前先翻仓库：安装命令、运行版本、示例输出、截图、许可证，都从仓库里找。找不到就来问你，不靠编。
+- 先把开头写好。头几行说清这是什么、给谁用、怎么跑起来。有截图就先放截图，别让人翻半天还不知道它干嘛。
+- 按项目挑写法。写库、写桌面应用、整理资源清单、给 agent 写技能包，或者维护一个很大的老项目，都有现成的骨架可以照着改。
+- 写清不能做什么。哪些人不合适、跑起来要装什么、现在有哪些坑，能写在前面就别藏到最后。
+- 正文里多放能点的链接。哪句话让你想多看一眼，旁边就给个入口；文末再列一排「接下来可以看什么」。
+- 中文写完，英文也一起改。两份对着来，标题、代码、数字和链接别一边新一边旧。
+- 交付前跑一下 `scripts/readme_audit.py`。死链、没删的 `TODO`、堆得太多的空话、中英文代码对不上，它能挑出来；它看不出的毛病，还得自己读一遍。
 
-[→ 五类原型怎么选？看骨架与示例](references/templates.md)
+[→ 五类骨架长什么样，直接看模板](references/templates.md)
+
+<a id="humanizer"></a>
+
+## 怕还有 AI 味？再顺一遍
+
+这个 skill 教 agent 把话写清楚。可句子有时候还是太齐、太像模板，读着一股机器味。可以再配一个专门改文风的 skill，最后顺一遍：
+
+- 中文稿用 [Humanizer-zh](https://github.com/op7418/Humanizer-zh)：改套话、翻译腔和硬凑的排比，事实和数字不动。
+- 英文稿用 [humanizer](https://github.com/blader/humanizer)：英文原版，规则差不多，按英文的说话习惯改。
+- 两个都是 MIT 许可。它们只改表达，不改命令、数字和链接；不判断作者是谁，也不保证能通过任何 AI 检测器。
+
+装到 agent 会读取的 skills 目录（DeepSeek Harness 可以用 `~/.agents/skills`，已经装过就跳过）：
+
+```bash
+git clone --depth 1 https://github.com/op7418/Humanizer-zh.git ~/.agents/skills/humanizer-zh
+git clone --depth 1 https://github.com/blader/humanizer.git ~/.agents/skills/humanizer
+```
+
+写完初稿，中文版让 agent 按 `humanizer-zh` 顺一遍，英文版按 `humanizer` 顺一遍。这份 README 自己也走过这一遍。
 
 <a id="quickstart"></a>
 
 ## 快速开始
 
-需要一个会加载 `SKILL.md` 的 Agent Skills 环境（例如 DeepSeek Harness）；跑体检脚本另需 Python 3.8+。没有第三方依赖。
+把仓库放进 agent 会读取的 skills 目录。下面以 DeepSeek Harness 的 `~/.agents/skills` 为例；别的 agent 换成自己的目录就行。跑体检脚本还要有 Python 3.8+，没有别的依赖。
 
 **macOS / Linux / WSL**
 
@@ -48,30 +70,30 @@ git clone https://github.com/goolw374-arch/popular-readme.git ~/.agents/skills/p
 git clone https://github.com/goolw374-arch/popular-readme.git "$HOME\.agents\skills\popular-readme"
 ```
 
-其他 agent：把仓库放进它识别的 skills 目录即可；DeepSeek Harness 也可以放在 `~/.dsh/skills/popular-readme`。装好后直接对 agent 说：
+放好后直接跟 agent 说：
 
 `用 popular-readme 给这个仓库写一份 README，并同步英文版。`
 
-[→ 对照交付前检查表，确认 README 可以交付](references/checklist.md)
+[→ 交付前想自己过一遍？照检查表打勾](references/checklist.md)
 
 <a id="usage"></a>
 
 ## 使用示例
 
-不用记命令，直接用自然语言告诉 agent：
+不用记命令，跟 agent 说一声就行：
 
-- **写新 README**：`用 popular-readme 给这个仓库写一份 README，并同步英文版。`
-- **改写旧 README**：`用 popular-readme 优化 README：保留真实信息，删掉术语墙，补上限制和链接。`
-- **补双语版本**：`更新 README.en.md，让它和 README.md 的标题、代码块和链接保持同步。`
-- **只体检不改稿**：`运行 scripts/readme_audit.py，检查 README.md 和 README.en.md。`
+- **第一次写**：`用 popular-readme 给这个仓库写一份 README，并同步英文版。`
+- **改旧稿**：`用 popular-readme 优化 README：保留真实信息，删掉术语墙，补上限制和链接。`
+- **只补英文**：`更新 README.en.md，让它和 README.md 的标题、代码块和链接保持同步。`
+- **只看检查结果**：`运行 scripts/readme_audit.py，检查 README.md 和 README.en.md。`
 
-也可以自己运行机械体检：
+想自己跑检查也可以：
 
 ```bash
 python scripts/readme_audit.py README.md
 ```
 
-它会自动发现同目录的 `README.en.md` 并一起检查。本仓库 README 的自检结果（最后一行）：
+它会顺便找到同目录的 `README.en.md`，把两边放在一起对。下面是对这份 README 的实际检查结果，最后一行：
 
 ```text
 结果: 0 个错误, 0 个警告, 0 条提示
@@ -81,38 +103,40 @@ python scripts/readme_audit.py README.md
 
 ## 边界与限制
 
-- **它不替你读仓库**：真实命令、截图、版本号、许可证要先从仓库或你这里拿到；没有素材时会留 `[TODO]` 或先提问，不会编造卖点。
-- **脚本只查机械项**：退出码 0 不代表写得好；术语是否劝退、边界是否真实、链接是否指向读者想要的内容，仍要按 [检查表](references/checklist.md) 人工判断。
-- **不是一键营销文案生成器**：它面向 GitHub 项目 README，不替代官网、完整文档、博客或论文写作；不会为了吸引人而夸大或隐瞒限制。
-- **样本有偏**：规则来自 2026-12-22 抓取的 49 个头部仓库（127,871–570,491 star，按类型目的性抽样，并非随机抽样）；star 数和 README 都会变化，详见 [调研记录与局限](references/research.md)。
-- **目前只硬性要求中英双语**：`SKILL.md` 是中文主文件，`SKILL.en.md` 是等价英文版；其他语言可以按同样规则扩展，但没有内置完整骨架。
-- **不适合谁**：不提供项目事实、只想一键生成漂亮空话的人；以及需要自动翻译 20 种以上语言的团队。
-- **需要什么**：加载 Agent Skills 的环境；运行体检脚本需要 Python 3.8+；克隆需要 Git。
+- 它不会替你读仓库。真实的命令、截图、版本和许可证，得从仓库里找，或者你来提供。什么都没有的时候，它会先问你，不会编。
+- 体检脚本只看能机械检查的东西。它说「没问题」，不代表这份 README 已经好读。有没有黑话、语气是不是端着、链接是不是读者想点的，还得你自己看 [检查表](references/checklist.md)。
+- 它不是营销文案生成器。写 GitHub 项目 README 可以，官网、完整文档、博客和论文不归它管，也不会为了好听就藏掉限制。
+- 里面的经验主要来自 49 个高星仓库，样本偏头部，而且是按类型挑的，不是随机抽查。抓取时间是 2026-12-22，star 和 README 都会变。细节和偏差都写在 [调研记录](references/research.md)。
+- 中英文是现在要求同步的两种语言。主文件 `SKILL.md` 是中文，`SKILL.en.md` 是英文版。别的语言可以照着来，但没有现成的完整骨架。
+- 如果你只想要一键生成的漂亮空话，或者要自动翻成二十多种语言，它不适合你。
+- 需要什么：能读取 `SKILL.md` 的 agent 环境；跑体检脚本要 Python 3.8+；克隆仓库要 Git。
 
 <a id="learn-more"></a>
 
 ## 更多内容
 
-- 📖 **[SKILL.md](SKILL.md)** — 主线规则：4 步流程、三条硬约束、链接与双语同步。
-- 🌍 **[SKILL.en.md](SKILL.en.md)** — 与主文件同构的英文版本。
-- 🧩 **[16 个真实 README 拆解](references/patterns.md)** · [English](references/patterns.en.md) — 原文摘录、为什么有效、怎么仿；包含 React、OpenClaw、n8n 与 HTML 概念实验室。
-- 🏗️ **[五类 README 骨架](references/templates.md)** · [English](references/templates.en.md) — 可直接填用的模板，含限制小节与 Learn more 索引。
-- ✅ **[交付前检查表](references/checklist.md)** · [English](references/checklist.en.md) — 事实、第一屏、边界、格式、链接、语气与双语同步逐项打勾。
-- 🔬 **[调研记录](references/research.md)** · [English](references/research.en.md) — 49 个样本的统计、定性结论、复现命令与局限。
-- 🩺 **[readme_audit.py](scripts/readme_audit.py)** — 机械体检脚本，只用 Python 标准库，零第三方依赖。
-- ⚖️ **[MIT License](LICENSE)** — 可自由使用、修改与分发，请保留版权与许可声明。
+- 📖 **[SKILL.md](SKILL.md)** — 它平时怎么做事、守哪些规矩，看这一份。
+- 🌍 **[SKILL.en.md](SKILL.en.md)** — 同样的内容，英文版。
+- 🧩 **[16 个真实 README 拆解](references/patterns.md)** · [English](references/patterns.en.md) — 原文摘录、为什么有效、怎么仿；里面有 React、OpenClaw、n8n 和 HTML 概念实验室。
+- 🏗️ **[五类 README 模板](references/templates.md)** · [English](references/templates.en.md) — 复制就能填的骨架，限制小节和「更多内容」索引已经留好。
+- ✅ **[交付前检查表](references/checklist.md)** · [English](references/checklist.en.md) — 从事实、开头、边界到语气、链接和双语同步，一条条打勾。
+- 🔬 **[调研记录](references/research.md)** · [English](references/research.en.md) — 49 个样本的统计、结论、复现命令和局限。
+- 🩺 **[readme_audit.py](scripts/readme_audit.py)** — 体检脚本，只用 Python 标准库，不用装别的。
+- ⚖️ **[MIT License](LICENSE)** — 随便用、随便改、随便发，保留版权和许可声明就行。
 
 <a id="contributing"></a>
 
 ## 参与贡献
 
-有问题、想法或使用反馈，欢迎到 [GitHub Discussions](https://github.com/goolw374-arch/popular-readme/discussions) 发帖；确认是 bug 或具体改进再提 [Issue](https://github.com/goolw374-arch/popular-readme/issues) 或 [PR](https://github.com/goolw374-arch/popular-readme/pulls)。欢迎补充新的高星样本、修正过时数据、改进检查规则或英文翻译。改动任一中 / 英文文档时请同步另一份，并运行：
+有想法、遇到问题，或者用着不顺手，都可以到 [GitHub Discussions](https://github.com/goolw374-arch/popular-readme/discussions) 聊聊。确定是 bug 或者想好怎么改了，再提 [Issue](https://github.com/goolw374-arch/popular-readme/issues) 或 [PR](https://github.com/goolw374-arch/popular-readme/pulls)。补充新的高星样本、更正过时的数据、改进检查规则或者英文翻译，都欢迎。
+
+改中文或英文文档时，记得两份一起改，再跑一遍：
 
 ```bash
 python scripts/readme_audit.py SKILL.md
 ```
 
-CI 也会在每次 push 时检查 README 与 skill 文档（见 [workflow](.github/workflows/check.yml)）。
+每次 push 之后，CI 也会照着 [workflow](.github/workflows/check.yml) 检查 README 和技能文档。
 
 ## 许可
 
