@@ -31,7 +31,7 @@ A top-starred repository's README is the **project homepage**, not the full manu
 ## Self-check and delivery
 
 - Run `python <skill-base>/scripts/readme_audit.py path/to/README.md`: checks code fences, relative links/images, placeholders, badge count, empty hype words and condescending wording, capability boundaries, and link count; auto-pairs `README.en.md` to compare heading levels, code-block content, and language-switch links. **Exit code 0 only means no hard defects, not that the README is good**; judge content quality with `references/checklist.en.md`.
-- If `humanizer-zh` (Chinese) or `humanizer` (English) is available, run the text through it before delivery: change expression only, leave facts, commands, numbers, limits, and links untouched. Skip if not installed.
+- When `humanizer-zh` (Chinese) or `humanizer` (English) is installed, load those skills by name before delivery and give each language draft its pass: change expression only, leave facts, commands, numbers, limits, and links untouched. Skip if not installed.
 - On delivery, give the README path(s) — both when bilingual — what the user still needs to provide (screenshots/real output/benchmark sources/versions/license), which commands were verified, and which were not.
 
 ## References (read on demand)

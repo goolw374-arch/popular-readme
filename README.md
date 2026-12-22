@@ -83,6 +83,7 @@ git clone https://github.com/goolw374-arch/popular-readme.git "$HOME\.agents\ski
 不用记命令，跟 agent 说一声就行：
 
 - **第一次写**：`用 popular-readme 给这个仓库写一份 README，并同步英文版。`
+- **连同去 AI 味一起做**：`用 popular-readme 给这个仓库写中英 README；定稿前加载 humanizer-zh 顺中文稿、humanizer 顺英文稿，只改表达，不动事实、命令和链接。`
 - **改旧稿**：`用 popular-readme 优化 README：保留真实信息，删掉术语墙，补上限制和链接。`
 - **只补英文**：`更新 README.en.md，让它和 README.md 的标题、代码块和链接保持同步。`
 - **只看检查结果**：`运行 scripts/readme_audit.py，检查 README.md 和 README.en.md。`

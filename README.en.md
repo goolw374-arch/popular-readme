@@ -83,6 +83,7 @@ Once it is in place, tell your agent:
 No commands to memorize. Ask in plain language:
 
 - **First draft**: `Use popular-readme to write a README for this repository and create the English version in sync.`
+- **Include the humanizer pass**: `Write a Chinese and English README for this repository with popular-readme. Before delivery, load humanizer-zh for the Chinese draft and humanizer for the English draft; change expression only, leave facts, commands, and links alone.`
 - **Rewrite an old one**: `Improve this README with popular-readme: keep real facts, remove the jargon wall, add limits and links.`
 - **Sync only the English file**: `Update README.en.md so its headings, code blocks, and links match README.md.`
 - **Audit only**: `Run scripts/readme_audit.py on README.md and README.en.md.`
